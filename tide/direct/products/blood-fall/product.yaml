@@ -1,0 +1,21 @@
+name: blood-fall
+version: 0.1.0-c3fa6b0   # it has no releases; this commit is the last on its main branch to change the application
+source: https://github.com/rchasman/blood-fall
+applications: [/Applications/BloodFall.app]
+# Automation: it runs short scripts of the model's that ask or steer other applications. No microphone:
+# only its voice input needs one.
+permissions: [accessibility, screen, automation]
+models:
+  # It takes no ChatGPT plan. For OpenRouter it suggests no model; this is the cheap one it starts with on
+  # an Anthropic key, here for both of its roles, the fast one and the planner. What it can do only with
+  # Vercel's AI Gateway: watch the screen for an event ("when ... then ...").
+  openrouter: anthropic/claude-haiku-5.5
+# It is built from its source (install.sh). A sentence reaches it through control_file, with which its
+# authors test it and which does what its text field does. With that file it also leaves its microphone
+# and its sounds off and keeps no preferences. Beside this it runs as it is delivered, in its Drive mode,
+# which uses the real mouse and keyboard. What it asks before it sends, deletes or discards something,
+# runs a command in a terminal or reads the clipboard, the user confirms; nothing switches these
+# questions off.
+proxied: [openrouter]
+settings: {control_file: true, microphone: false, sounds: false, preferences: false}
+asks: true

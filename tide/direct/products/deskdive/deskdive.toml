@@ -1,0 +1,14 @@
+version = 1
+
+[providers.openrouter]
+kind = "openai-compat"
+endpoint = "$TIDE_MODEL_URL"
+model = "$TIDE_MODEL"
+credential_name = "openrouter"
+
+[routing]
+brain = "openrouter"
+
+# Its record of what happens, from which control.py sees that a task has ended.
+[session_events]
+enabled = true

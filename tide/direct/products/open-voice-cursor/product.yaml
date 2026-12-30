@@ -1,0 +1,15 @@
+name: open-voice-cursor
+version: 0.2.1
+source: https://github.com/voice-cursor/open-voice-cursor
+applications: [/Applications/Open Voice Cursor.app]
+# No microphone: it asks for that only when somebody wants to speak to it. Here it can only be typed to: of
+# its recognisers one alone works on the Mac itself, macOS's SpeechTranscriber, which a virtual machine lacks.
+permissions: [accessibility, screen]
+# It takes keys of several services and no ChatGPT plan.
+models:
+  openrouter: openai/gpt-6.1-terra   # its default with a key of OpenAI's; it suggests none on OpenRouter
+# Beside these it runs as it is delivered: it never asks before it acts. Nobody speaks to it, and its
+# recordings tell control.js when a task has ended. On OpenRouter it leaves the reasoning effort to the
+# service, where it asks OpenAI itself for "low".
+settings: {voice: false, recordings: true}
+midway: true   # it takes the new sentence into what it is doing

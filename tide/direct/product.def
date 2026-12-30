@@ -1,0 +1,21 @@
+Bootstrap: localimage
+From: {{ SANDBOX_SIF }}
+
+# A product on tide's Linux sandbox (sandbox.py). Its install.sh runs as root in the folder and in the home
+# that every episode has them, of which each begins with a copy.
+
+%files
+    . /home/user/.tide/product
+
+%post
+    set -e
+    umask 022
+    export HOME=/home/user TIDE_PYTHON=/usr/bin/python3
+    cd /home/user/.tide/product
+    cp -a linux/. .
+    sh ./install.sh
+    cp -a /home/user/. /opt/sandbox-home/
+    chmod -R a+rX /opt/sandbox-home
+    rm -rf /home/user && mkdir /home/user
+    # In an episode only the home, /tmp and /run can be written.
+    ln -s /tmp/logs /logs

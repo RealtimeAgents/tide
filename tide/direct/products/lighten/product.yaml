@@ -1,0 +1,14 @@
+name: lighten
+version: 0.1.0
+source: https://github.com/RealtimeAgents/lighten
+applications: [/Applications/Lighten.app]
+permissions: [accessibility, screen, microphone]
+models:   # those the application itself starts with on these accounts
+  codex: gpt-6.1-terra
+  openrouter: openai/gpt-6.1-terra
+  openai:   # --model names it
+# Beside these it runs as it is delivered; configure.py says what each is for. Its voice input is on
+# only when it is spoken to.
+settings: {confirmations: false, attended: false, rounds: unlimited, memory: false, mcp: true, secrets: file, recogniser: Qwen3-ASR-0.6B}
+midway: true   # it takes the new sentence into what it is doing
+speech: true   # while its talk key is held

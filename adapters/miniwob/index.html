@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MiniWoB++</title>
+<style>
+  body { margin: 0; height: 100vh; overflow: clip; display: grid; place-items: center; background: #555 }
+  /* What the original's agent sees of its browser window of 500 by 320 (miniwob/constants.py): the task. The
+     countdown and the last rewards beside it are cut off there, too. Clipped and not hidden: what is hidden can
+     still be scrolled, and Chrome does it when a page puts the focus on a button (click-dialog). */
+  #task { width: 160px; height: 210px; overflow: clip }
+  iframe { width: 500px; height: 320px; border: 0 }
+</style>
+</head>
+<body>
+<div id="task"><iframe></iframe></div>
+<script>
+  const asked = new URLSearchParams(location.search), frame = document.querySelector("iframe");
+  // As large as fits, in whole steps, so that lines stay sharp.
+  const fit = () => {
+    const times = Math.max(1, Math.floor(Math.min(innerWidth / 160, innerHeight / 210)));
+    document.getElementById("task").style.transform = `scale(${times})`;
+  };
+  addEventListener("resize", fit);
+  fit();
+  // The page has loaded and shows START. What follows is how the original's Python side begins an episode
+  // (selenium_instance.py begin_task).
+  frame.onload = () => {
+    const { core, Math } = frame.contentWindow;
+    if (asked.has("limit_s")) core.EPISODE_MAX_TIME = asked.get("limit_s") * 1000;
+    Math.seedrandom(tideSeed);
+    core.setDataMode("train");
+    core.startEpisodeReal();
+    core.startEpisode = () => {};  // with which the end of this episode would offer the next
+    frame.contentWindow.focus();
+    window.started = true;
+  };
+  frame.src = `miniwob/${asked.get("task")}.html`;
+</script>
+</body>
+</html>

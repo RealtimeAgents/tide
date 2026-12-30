@@ -1,0 +1,14 @@
+name: freefall
+version: 0.4.0
+source: https://github.com/walidboulanouar/freefall
+# Since this version it can take a ChatGPT plan through the Codex CLI on Windows, too. Nobody has tried that here yet.
+models:
+  openrouter: anthropic/claude-haiku-5.5   # the application's own default there
+proxied: [openrouter]
+# Freefall for Windows is a preview without the Mac's window: a server, and a command that takes one
+# sentence. The command only shows what it would do, unless it is told in which application to act. Then
+# it is in its Background mode, sees that application alone and leaves the pointer. A person names the
+# application they look at; control.py names the one in front when the sentence comes.
+# Nobody sits there to answer: it does not ask before it sends something. It remembers nothing.
+settings: {mode: background, application: in_front, confirmations: false}
+asks: true   # with that setting it asks nothing

@@ -1,0 +1,7 @@
+name: chrome
+version: stable   # Google offers no download of a certain version; an image keeps the one it got
+source: https://www.google.com/chrome/
+applications: [/Applications/Google Chrome.app]
+# The guest's sound device has a microphone, too: Chrome opens it for any sound, macOS asks, and until
+# somebody answers no video plays.
+permissions: [microphone]

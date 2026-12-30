@@ -1,0 +1,5 @@
+name: mock-wechat
+version: 0.2.0
+# On the Mac it is called what the application it stands for is called: WeChat, 微信 in Chinese.
+# WeChat.app.tgz is the built application, packed with
+#   tar -C .build -czf WeChat.app.tgz WeChat.app

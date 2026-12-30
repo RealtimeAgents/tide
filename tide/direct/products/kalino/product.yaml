@@ -1,0 +1,23 @@
+name: kalino
+version: 0.2.3
+source: https://github.com/anycua/kalino
+# The program itself, in the folder its installer makes: macOS counts the application that it starts, which
+# sees the screen and clicks, as a part of it.
+applications: [/Users/admin/.kalino/0.2.3/kalino]
+# Without the microphone its window asks for that all the time, in place of what it says.
+permissions: [accessibility, screen, input, microphone]
+# Its ChatGPT sign-in is one of its own: it speaks to another address than the Codex CLI does, and asks
+# for a right that the CLI's token does not have.
+models:
+  openrouter: openai/gpt-6.1-terra   # it suggests none there; its authors report times with this one
+# Beside these it runs as it is delivered. A sentence is typed into its terminal session, which hands it
+# on as the text field of its window does. That field takes a sentence from the keyboard alone, and
+# only after a click on it.
+proxied: [openrouter]
+settings:
+  approvals: skipped   # nobody sits there to say yes before it sends, deletes or pays
+  microphone: only when it is spoken to   # a typed run goes without it, and without its speech models
+midway: true   # it takes the new sentence into what it is doing
+# It listens all the time and waits for no name. Its recogniser, Qwen3-ASR-0.6B on the processor, is always
+# told that the language is Chinese; nothing sets another.
+speech: true

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Tea</title>
+<style>
+  body { margin: 0; font: 28px sans-serif; color: #333; background: #f6f1e7; text-align: center; }
+  #degrees { margin: 60px 0 20px; font-size: 140px; }
+  button { font: inherit; border: 3px solid #a58; border-radius: 16px; background: #fff; cursor: pointer; }
+  #switch { width: 320px; height: 90px; }
+  #switch.on { background: #fb8; }
+  #table { display: flex; justify-content: center; gap: 40px; margin: 90px 0 40px; }
+  #table button { width: 200px; height: 160px; border-style: dashed; }
+  #table .cup { border-style: solid; background: #cde; }
+  #table .full { background: #b74; color: #fff; }
+</style>
+<div id="degrees"></div>
+<button id="switch"></button>
+<div id="table"><button></button><button></button><button></button><button></button></div>
+<div id="filled"></div>
+<script>
+  const at = (id) => document.getElementById(id);
+  const places = [...document.querySelectorAll("#table button")];
+  let on = false;
+
+  const send = (path, what) => fetch(path, { method: "POST", body: JSON.stringify(what) }).then(draw);
+  at("switch").onclick = () => send("/switch", { on: !on });
+  places.forEach((one, place) => { one.onclick = () => send("/pour", { place }); });
+
+  async function draw() {
+    const kettle = await (await fetch("/kettle")).json();
+    on = kettle.on;
+    at("degrees").textContent = `${kettle.degrees} °C`;
+    at("switch").textContent = on ? "Switch off" : "Switch on";
+    at("switch").className = on ? "on" : "";
+    places.forEach((one, place) => {
+      const cup = place === kettle.place;
+      one.className = cup ? (kettle.full ? "cup full" : "cup") : "";
+      one.textContent = cup ? (kettle.full ? "Full" : "Empty cup") : "";
+    });
+    at("filled").textContent = `Cups filled: ${kettle.filled}`;
+  }
+  setInterval(draw, 100);
+</script>
+</html>

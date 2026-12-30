@@ -1,0 +1,20 @@
+name: openskydive-thinkflow   # ThinkFlowLab's; others have published an Open Skydive as well
+version: 0.3.4
+source: https://github.com/ThinkFlowLab/openSkydive
+# The second one comes with the first, which copies it there and opens it (install.sh has it done so
+# already): it sees the screen and uses mouse and keyboard.
+applications:
+  - /Applications/openSkydive.app
+  - /Users/admin/.computer-use/runtime/c026a3d342a8bb9045e2/os_adapter/macos/.build/Jiuwen CUA.app
+permissions: [accessibility, screen, microphone, speech-recognition]
+models:
+  # It takes a ChatGPT plan as well, but with a sign-in of its own in the browser, not the Codex CLI's.
+  openrouter: qwen/qwen4-35b-a3b   # the application's own default
+proxied: [openrouter]
+# Beside these it runs as it is delivered, in its Normal mode, which sends and runs commands without
+# asking. start.sh says what mcp, microphone and language are for. What it asks in that mode too, before it
+# deletes something for good or when it cannot tell what a step does, the user confirms.
+settings: {mcp: true, microphone: when_spoken_to, language: the_users}
+asks: true
+midway: true   # it reads the new sentence before its next step and goes on with the same task
+speech: true   # once its bar is open, by macOS's recogniser on the Mac itself; not while it works on a task

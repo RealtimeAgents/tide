@@ -1,0 +1,15 @@
+name: agent-s
+version: 0.3.22
+source: https://github.com/simular-ai/Agent-S
+applications: [/Applications/Agent S.app]
+# Its agent asks System Events which applications are open (`mac apps`): macOS asks the user first, and until
+# somebody answers that command waits.
+permissions: [accessibility, screen, folders, automation]
+models:   # the model works inside another program, its harness: Codex or Claude Code
+  codex: gpt-6.1-terra   # with Codex, all it offers for this account
+  openrouter: anthropic/claude-sonnet-5.5   # its default there, with Claude Code, its default on a Mac
+# Beside these it runs as it is delivered. Its agent works on the Mac itself, where the application
+# would first set up a Linux sandbox. Nobody sits there to answer: it has the mode "Auto approve". It
+# stays the version named above. And it gets the last simulang-js that it works with (install.sh).
+settings: {runs_on: this_mac, approvals: auto, automatic_updates: false, simulang_js: 10.1.0}
+midway: true   # Codex takes the new sentence into what it is doing; Claude Code gets it afterwards

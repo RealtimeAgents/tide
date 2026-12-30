@@ -1,0 +1,53 @@
+# Generated evaluation outputs
+log/
+*.log
+
+# Editors and IDEs
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+.cursor/
+.zed/
+.fleet/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Test, lint, type-check, and coverage caches
+.pytest_cache/
+.pytest-cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Secrets, and where they are
+.env
+.secrets.env
+/accounts.yaml
+
+# Temporary files
+temp/
+jobs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Assistant and tool configuration
+/[Aa][Gg][Ee][Nn][Tt][Ss].md
+/CLAUDE.md
+.claude/
+.cloud/
+
+# The documentation as a website (website/build.py)
+website/site/

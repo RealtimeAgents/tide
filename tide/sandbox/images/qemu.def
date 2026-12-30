@@ -1,0 +1,17 @@
+Bootstrap: docker
+From: debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+
+# The computer of a virtual machine (sandbox/virtual_machine.py): QEMU, its firmware and what makes a disk for it.
+# Every input is pinned, as in sandbox.def.
+
+%files
+    tide/sandbox/images/scripts/pin-apt.sh /opt/pin-apt.sh
+
+%post
+    set -eu
+    umask 022
+    export DEBIAN_FRONTEND=noninteractive
+    sh /opt/pin-apt.sh 20261215T000000Z
+    rm /opt/pin-apt.sh
+    apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf xorriso zstd
+    apt-get clean && rm -rf /var/lib/apt/lists/*

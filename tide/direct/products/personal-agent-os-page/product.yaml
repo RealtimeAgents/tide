@@ -1,0 +1,15 @@
+name: personal-agent-os-page
+version: 1.0.0-9ef5d0a   # it has no releases; this commit on its branch "merge" is the one its maker ran on Realtime-Bench
+source: https://github.com/coderexpert123/personal-agent-os/tree/merge
+# The product's page command (projects/voice-inbox/scripts/live-page.mjs): its live mode on one web page, the one that
+# is open in Chrome. It opens no other page and works in no other application, and it reads and presses through Chrome's
+# debugging port. So it needs none of macOS's permissions. Its application for the whole Mac is personal-agent-os.
+models:
+  openrouter: claude-opus-5-5   # decides; the maker's command for Realtime-Bench names this one and the two below
+proxied: [openrouter]   # all three models
+# hands_model writes the short programs that watch the page and react. Which button a step means, TypeSafe's Jev judges.
+# The maker used Claude Code's own sign-in and a key of TypeSafe's; here all are asked at OpenRouter, which knows Jev
+# 1.16.0 as jev-1.16 (start.sh). Its option --yes is left out: tide's user answers what it asks.
+settings: {mode: page, hands_model: claude-opus-5-6, second_model: jev-1.16}
+asks: true
+midway: true   # a sentence that comes while it works goes to the same talk

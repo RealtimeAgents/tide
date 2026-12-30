@@ -1,0 +1,9 @@
+# Codex as an agent, over MCP. Write the version that `codex --version` prints. --model MODEL has it play with another
+# model and --effort high think more.
+name: codex
+version: "0.179.0"
+models:
+  - model: openai/gpt-6.2-sol
+    role: main
+observation: screenshot
+command: sh {folder}/codex.sh {address} {token} {model} {effort}

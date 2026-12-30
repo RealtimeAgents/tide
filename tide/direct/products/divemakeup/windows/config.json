@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "provider": {"active": "custom", "custom_base_url": "https://openrouter.ai/api/v1", "custom_model": "$TIDE_MODEL"},
+  "planner": {"enabled": true, "send_image": true, "base_url": "https://openrouter.ai/api/v1", "model": "$TIDE_MODEL"},
+  "decision": {"strategy": "local_first", "backend": "structured", "structured_base_url": "https://openrouter.ai/api/v1", "structured_model": "openrouter/free"},
+  "execution": {"startup_mode": "auto", "approval_tier": "full_auto"},
+  "privacy": {"consented_ai_providers": [
+    "openrouter:screen", "openrouter:text", "$maker:screen", "$maker:text", "openrouter-auto:screen", "openrouter-auto:text"
+  ]},
+  "ui": {"onboarding_completed": true}
+}

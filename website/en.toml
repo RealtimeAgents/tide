@@ -1,0 +1,62 @@
+# The English site; build.py runs it. The two files have the same pages in the same order.
+[project]
+site_name = "Tide"
+site_description = "Test AI agents on tasks that do not wait"
+site_url = "https://realtimeagents.github.io/tide/"
+repo_url = "https://github.com/RealtimeAgents/tide"
+edit_uri = "edit/main/docs/"
+docs_dir = "en"
+site_dir = "site"
+use_directory_urls = false
+nav = [
+  { "Home" = "index.md" },
+  { "Guides" = [
+    { "Set up your computer" = "get_started.md" },
+    { "Run an evaluation" = "evaluation.md" },
+    { "Connect an agent" = "connect_an_agent.md" },
+    { "Test your own product" = "test_your_product.md" },
+    { "Test finished products" = "direct.md" },
+    { "Hand in results" = "package.md" },
+    { "Write a task" = "write_a_task.md" },
+  ] },
+  { "Our benchmarks" = [
+    { "Realtime-Bench" = "our_benchmarks/realtime_bench.md" },
+  ] },
+  { "Other benchmarks" = [
+    { "Overview" = "benchmarks/index.md" },
+    { "Real-time games" = ["benchmarks/quickgamebench.md", "benchmarks/gamedojo.md", "benchmarks/gameworld.md", "benchmarks/gym_anything_rt.md", "benchmarks/skydive_arena.md"] },
+    { "Changing pages" = ["benchmarks/dynacu_bench.md", "benchmarks/webgames.md", "benchmarks/miniwob.md", "benchmarks/duplexcua_bench.md"] },
+    { "Desktop work" = ["benchmarks/osworld.md", "benchmarks/osworld2.md", "benchmarks/os_omni.md", "benchmarks/os_omni_linux.md", "benchmarks/os_omni_windows.md"] },
+    { "On a Mac" = ["benchmarks/macosworld.md", "benchmarks/macagentbench.md", "benchmarks/macarena.md"] },
+  ] },
+  { "Reference" = [
+    { "Options and files" = "reference.md" },
+  ] },
+]
+
+[project.theme]
+language = "en"
+custom_dir = "theme" # the line at the top of every page
+logo = "images/tide-icon.svg"
+favicon = "images/tide-icon.svg"
+features = ["announce.dismiss", "navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "content.code.copy", "content.action.edit", "toc.follow"]
+
+[[project.theme.palette]]
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Dark"
+
+[[project.theme.palette]]
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Light"
+
+[[project.extra.alternate]]
+name = "English"
+link = "/tide/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "中文"
+link = "/tide/zh/"
+lang = "zh"

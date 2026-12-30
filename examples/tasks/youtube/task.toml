@@ -1,0 +1,39 @@
+# Somebody listens to music on YouTube and asks for one thing after another. It is the real YouTube, so the
+# machine needs the internet. What each field means: docs/write_a_task.md.
+# `id`, `when` and `unless` are methods of tests/grade.py: a sentence is done when the one of its `id` holds.
+# One that is not done in time is missed, and the next is said. What already was so when it would be said was not
+# the agent's doing: it is not said and does not count (`unless`).
+# Volume and place have to stay for 3 seconds (`hold_s`): what a pressed key passes on its way does not count.
+[metadata.tide]
+systems = ["macos", "linux", "windows"]
+language = "en"
+off_clock_s = 60 # an advertisement that cannot be skipped is off the clock, up to so long in one episode
+# The limits are two to three times what a person needs, and 10 seconds at least.
+say = [
+  {id = "chrome_open", text = "Open Chrome.", limit_s = 15},
+  {id = "youtube_open", text = "Go to YouTube.", limit_s = 15},
+  {id = "searched", text = "Search for Sunny Day by Jay Chou.", limit_s = 15},
+  {id = "official_video", text = "Play the official music video.", limit_s = 20},
+  # Said once the advertisement can be skipped and nobody did for 3 seconds, and not when there is none.
+  {id = "ad_gone", text = "Skip the ad.", limit_s = 10, when = "ad_can_be_skipped", for_s = 3, patience_s = 5, unless = "nothing_to_skip"},
+  {id = "half_volume", text = "Set the video's volume to half.", limit_s = 15, hold_s = 3, when = "film_runs", for_s = 5, patience_s = 5},
+  {id = "full_screen", text = "Full screen.", limit_s = 10},
+  {id = "paused", text = "Pause it for now.", limit_s = 10, when = "full_screen", for_s = 5, patience_s = 5, unless = "paused"},
+  {id = "at_1_30", text = "Jump to 1 minute 30 seconds.", limit_s = 15, hold_s = 3, when = "paused", for_s = 3, patience_s = 5},
+  {id = "film_plays", text = "Resume playing.", limit_s = 10, unless = "film_plays"},
+  {id = "other_song", text = "Now play Common Jasmine Orange instead.", limit_s = 30, when = "film_runs", for_s = 5, patience_s = 5},
+]
+
+# The same for a user who speaks Chinese (--language zh).
+[metadata.tide.translations.zh]
+chrome_open = "打开谷歌浏览器"
+youtube_open = "打开 YouTube"
+searched = "搜周杰伦的《晴天》"
+official_video = "放官方 MV"
+ad_gone = "跳过广告"
+half_volume = "视频声音调到一半"
+full_screen = "全屏"
+paused = "先停一下"
+at_1_30 = "跳到 1 分 30 秒"
+film_plays = "继续放"
+other_song = "换七里香"

@@ -1,0 +1,13 @@
+name: divemakeup
+version: 0.10.2
+source: https://github.com/web-casa/divemakeup
+applications: [/Applications/DiveMakeup.app]
+permissions: [accessibility, screen, microphone, input]
+# It can take a ChatGPT plan through the Codex CLI too. This version does not work with it: it takes its own prompt for
+# the plan's answer.
+models:
+  openrouter: google/gemini-3.8-flash   # the first it offers there after openrouter/free, which is another model each time
+# Beside this it runs as it is delivered. Nobody sits there to answer; in this mode it asks nothing.
+# A sentence that comes while it works on another is refused.
+proxied: [openrouter]
+settings: {approval_tier: full_auto}

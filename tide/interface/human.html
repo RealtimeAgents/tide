@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Play a task</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #16181c; color: #e8e9eb; }
+  [hidden] { display: none !important; }
+  main { padding: 5vh 24px; }
+  main > * { max-width: 46rem; margin: 0 auto 1.25rem; }
+  main > div:last-child { position: sticky; bottom: 0; margin: 0 auto; padding: .75rem 0; background: #16181c; }
+  h1 { font-size: 1.5rem; font-weight: 600; }
+  .goal { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .goal, .notes { background: #1f2227; border: 1px solid #33373e; border-radius: 6px; padding: 1rem 1.25rem; }
+  .notes { background: none; color: #b4b8bf; padding-left: 2.25rem; }
+  button { font: inherit; color: #fff; background: #2f6fde; border: 0; border-radius: 6px; padding: .6rem 1.6rem; cursor: pointer; }
+  button:disabled { background: #3a3f47; color: #b4b8bf; cursor: default; }
+  button.plain { padding: .15rem .8rem; background: #33373e; }
+  header { display: flex; gap: 1.25rem; align-items: center; padding: .4rem 1rem; border-bottom: 1px solid #33373e; min-height: 2.7rem; }
+  #left { font-variant-numeric: tabular-nums; min-width: 8.5rem; }
+  #refused { color: #ffb86b; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #said { padding: .6rem 1rem; background: #2b3a55; border-bottom: 1px solid #33373e; }
+  #said p { margin: 0; }
+  #now { display: flex; gap: 1rem; align-items: center; padding: .6rem 1rem; background: #2b3a55; border-bottom: 1px solid #33373e; }
+  #sentence { flex: 1; font-size: 1.2rem; overflow-wrap: anywhere; max-height: 30vh; overflow: auto; }
+  #goals { color: #b4b8bf; font-variant-numeric: tabular-nums; }
+  .done { color: #7fce94; } .late, .skipped, .lost { color: #ffb86b; }
+  #became:empty { display: none; }
+  #became { list-style: none; margin: 1rem 0; padding: 0; max-width: 40rem; color: #b4b8bf; }
+  #became li { display: flex; justify-content: space-between; gap: 1.5rem; }
+  #became span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #reread { position: absolute; z-index: 1; top: 3.2rem; right: 1rem; width: min(40rem, 90vw); max-height: 75vh; overflow: auto; margin: 0; }
+  #play { position: fixed; inset: 0; display: flex; flex-direction: column; background: #16181c; }
+  #screen { flex: 1; min-height: 0; background: #000 center / contain no-repeat; }
+  #after { position: fixed; inset: 0; display: grid; place-content: center; background: rgb(0 0 0 / .6); }
+  #after > div { background: #1f2227; border: 1px solid #33373e; border-radius: 6px; padding: 1.5rem 2rem; min-width: 22rem; }
+  #after h1 { margin: 0; }
+  #result { padding-left: 1.2rem; }
+  #lost { position: fixed; bottom: 0; left: 0; right: 0; padding: .6rem 1rem; background: #6b2b2b; }
+</style>
+
+<main id="before">
+  <h1 data-says="task"></h1>
+  <div class="goal"></div>
+  <ul class="notes">
+    <li id="limit"></li>
+    <li class="talk" data-says="sentences"></li>
+    <li class="talk" data-says="timed"></li>
+    <li data-says="clock"></li>
+    <li data-says="rules"></li>
+    <li data-says="kept"></li>
+  </ul>
+  <div><button id="start" data-says="start"></button></div>
+</main>
+
+<div id="play" hidden style="visibility: hidden">
+  <header>
+    <span id="left"></span>
+    <span id="refused" role="status"></span>
+    <button id="toggle" class="plain" data-says="instruction"></button>
+  </header>
+  <div id="said" hidden></div>
+  <div id="now" hidden>
+    <span id="sentence"></span>
+    <span id="goals"></span>
+    <button id="done" data-says="finished"></button>
+    <button id="skip" class="plain" data-says="skip"></button>
+  </div>
+  <div id="reread" class="goal" hidden></div>
+  <div id="screen"></div>
+</div>
+
+<div id="after" hidden><div>
+  <h1 id="title"></h1>
+  <ul id="became"></ul>
+  <ul id="result"></ul>
+  <span id="closing"></span>
+</div></div>
+
+<div id="lost" data-says="unconnected" hidden></div>
+
+<!-- Apart from the module below, so that the words are there before noVNC is. -->
+<script>
+  const ENGLISH = {
+    title: "Play a task",
+    task: "Your task",
+    limit: (time) => `You have ${time} minutes.`,
+    tempo: (tempo) => ` The task's world runs at ${tempo} times its normal speed.`,
+    sentences: "The page says one thing after another, above the screen. When you have done one, the next comes by itself.",
+    timed: "Each is timed from when it appears. Nobody stops you when it takes long; press Skip if you cannot do it. Only one with goals, such as a game, ends when its time is up.",
+    clock: "The clock starts when the screen appears, a few seconds after you press Start.",
+    rules: "Use your mouse and keyboard on the screen. What a model may not use is off for you too: in a task that is one page, the browser's own shortcuts and toolbar, and reloading a game.",
+    kept: "Your clicks and keys are written down with their times, and the screen is recorded.",
+    start: "Start", starting: "Starting...",
+    left: (time) => `Time left ${time}`,
+    instruction: "Instruction",
+    user: (text) => `The user says: ${text}`,
+    skip: "Skip", finished: "I have finished",
+    wait: "Wait a moment: the next one comes by itself.",
+    best: (best) => `Best ${best}. Goals: `,
+    // What a person reads when a press is refused, by the rule (ActionRejected.case in sandbox/actions.py).
+    refused: {
+      shortcut: "This shortcut is off in this task.",
+      key: "This key is off in this task.",
+      click_page: "You can only click inside the page.",
+      click_window: "You can only click inside the application's window.",
+      scroll_page: "You can only scroll inside the page.",
+      scroll_window: "You can only scroll inside the application's window.",
+      click: "Clicking is off in this task.",
+      right_button: "The right mouse button is off in this task.",
+      scroll: "The mouse wheel is off in this task.",
+      zoom: "Zooming is off in this task.",
+      no_window: "The application's window was not on the screen. It is coming back: try again.",
+    },
+    done: "done", late: "done, too late", skipped: "skipped", lost: "no longer possible", over: "over", now: "not done",
+    ended: (best) => `, best ${best}`,
+    // What came of it, by the outcome in the run's summary.
+    outcome: {
+      pass: "Passed", fail: "Not passed", timeout: "Not passed: the time ran out",
+      error: "The run failed, so there is no result",
+    },
+    details: {
+      reason: (code) => `reason: ${code}`,
+      score: (best, target) => `score ${best} of ${target}`,
+      checks: (n, all) => `${n} of ${all} checks met`,
+      fault: (fault) => fault,
+      progress: (share) => `progress ${share}`,
+      ended: (seconds) => `ended after ${seconds} s`,
+    },
+    over_now: "The episode has ended",
+    working: "The result is being worked out...",
+    close: "You can close this page.",
+    unconnected: "No connection to the run. If it was stopped, close this page.",
+  };
+  const CHINESE = {
+    title: "自己玩一道题",
+    task: "你的任务",
+    limit: (time) => `限时 ${time}（分:秒）。`,
+    tempo: (tempo) => `题目里的时间按平时的 ${tempo} 倍走。`,
+    sentences: "这一页在画面上方一句一句告诉你做什么。做到了，下一句会自己出来。",
+    timed: "每句话一出来就开始计时。做得慢也不会被打断，实在做不到就点“跳过”。只有带目标的（比如玩游戏）到时间就结束。",
+    clock: "点“开始”以后，过几秒画面才出来，从那时开始计时。",
+    rules: "直接在画面上用鼠标和键盘操作。模型不能用的，你也不能用：如果这道题只有一个网页，就不能用浏览器自己的快捷键和工具栏，也不能刷新游戏。",
+    kept: "会记下你每次点击和按键的时间，也会录屏。",
+    start: "开始", starting: "正在开始…",
+    left: (time) => `剩余时间 ${time}`,
+    instruction: "任务说明",
+    user: (text) => `用户说：${text}`,
+    skip: "跳过", finished: "我做完了",
+    wait: "等一下，马上出下一句",
+    best: (best) => `现在最好是 ${best}。目标：`,
+    refused: {
+      shortcut: "这道题里不能用这个快捷键。",
+      key: "这道题里不能用这个键。",
+      click_page: "只能在网页里面点。",
+      click_window: "只能在应用的窗口里面点。",
+      scroll_page: "只能在网页里面滚动。",
+      scroll_window: "只能在应用的窗口里面滚动。",
+      click: "这道题里不能点鼠标。",
+      right_button: "这道题里不能用鼠标右键。",
+      scroll: "这道题里不能用滚轮。",
+      zoom: "这道题里不能缩放。",
+      no_window: "应用的窗口刚才不在屏幕上，正在让它回来，请再试一次。",
+    },
+    done: "做到了", late: "做到了，超时", skipped: "跳过了", lost: "已经来不及了", over: "结束了", now: "没做到",
+    ended: (best) => `，最好是 ${best}`,
+    outcome: {
+      pass: "通过了", fail: "没通过", timeout: "没通过：时间到了",
+      error: "这一局出错了，没有结果",
+    },
+    details: {
+      reason: (code) => `原因：${code}`,
+      score: (best, target) => `得分 ${best}，目标 ${target}`,
+      checks: (n, all) => `共 ${all} 项检查，通过 ${n} 项`,
+      fault: (fault) => fault,
+      progress: (share) => `完成度 ${share}`,
+      ended: (seconds) => `一共用了 ${seconds} 秒`,
+    },
+    over_now: "这一局结束了",
+    working: "正在算结果…",
+    close: "可以关掉这一页了。",
+    unconnected: "和这一局断开了。如果已经停掉，关掉这一页就行。",
+  };
+  const says = navigator.language.startsWith("zh") ? CHINESE : ENGLISH;
+  for (const place of document.querySelectorAll("[data-says]")) place.textContent = says[place.dataset.says];
+  document.title = says.title;
+</script>
+
+<script type="module">
+  import RFB from "/novnc/core/rfb.js";
+
+  const $ = (id) => document.getElementById(id);
+  const socket = (path) => `ws://${location.host}${path}`;
+  const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  let state = { phase: "ready" };
+  let screen = null;      // noVNC's connection
+  let endsAt = null;      // on this browser's clock
+  let refusedTimer = null;
+  let sentence = null;    // the one to do now, of a task that says one after another
+
+  function became({ text, became, took_s, goals, best }) {
+    const line = document.createElement("li"), mark = document.createElement("span");
+    mark.className = became;
+    mark.textContent = says[became] + (goals && became !== "done" ? says.ended(best ?? 0) : "")
+      + (took_s === null ? "" : ` · ${took_s.toFixed(1)} s`);
+    line.append(text, mark);
+    return line;
+  }
+
+  function talk(said) {
+    const last = said.at(-1);
+    sentence = last?.became === "now" ? last : null;
+    $("now").hidden = false;
+    $("sentence").textContent = sentence?.text ?? says.wait;
+    $("goals").textContent = sentence?.goals
+      ? says.best(sentence.best ?? 0) + sentence.goals.map((one) => one.goal + (one.reached ? " ✓" : "")).join("  ") : "";
+    $("skip").hidden = !sentence;
+    $("done").hidden = !sentence?.judged_once;
+  }
+
+  // Connected while the episode is still starting, so that the screen is there when it starts.
+  function connect() {
+    screen = new RFB($("screen"), socket("/screen"), { shared: true });
+    screen.scaleViewport = true;
+    screen.addEventListener("connect", () => screen.focus());
+    screen.addEventListener("disconnect", () => {
+      if (state.phase !== "ended") setTimeout(connect, 500);
+    });
+  }
+
+  function render() {
+    for (const goal of document.querySelectorAll(".goal")) goal.textContent = state.goal;
+    const speed = state.tempo === 1 ? "" : says.tempo(state.tempo);
+    for (const line of document.querySelectorAll(".talk")) line.hidden = !state.said;
+    for (const alone of [$("limit"), $("toggle"), $("before").querySelector(".goal")]) alone.hidden = !!state.said;
+    $("limit").textContent = says.limit(clock(state.time_limit_s)) + speed;
+    if (state.phase !== "ready" && !screen) {
+      $("start").disabled = true;
+      $("start").textContent = says.starting;
+      $("play").hidden = false;  // laid out though not shown: noVNC fits the screen to its place
+      connect();
+    }
+    if (state.phase === "playing") {
+      if (endsAt === null) {
+        $("before").hidden = true;
+        $("play").style.visibility = "";
+        screen.focus();
+      }
+      endsAt = performance.now() + 1000 * state.time_left_s;
+      if (state.said) talk(state.said);
+      $("said").hidden = !!state.said || !state.user_messages.length;
+      $("said").replaceChildren(...state.user_messages.map((text) => {
+        const line = document.createElement("p");
+        line.textContent = says.user(text);
+        return line;
+      }));
+    }
+    if (state.phase === "ended") {
+      freeze();
+      $("now").style.visibility = "hidden";  // not taken away, or the last picture would move
+      $("after").hidden = false;
+      $("title").textContent = state.result ? says.outcome[state.result.outcome] : says.over_now;
+      $("became").replaceChildren(...(state.said ?? []).map(became));
+      $("closing").textContent = state.result ? says.close : says.working;
+      $("result").replaceChildren(...(state.result?.details ?? []).map(([name, ...values]) => {
+        const line = document.createElement("li");
+        line.textContent = says.details[name](...values);
+        return line;
+      }));
+    }
+  }
+
+  // The last picture stays, and not what the world does after the end.
+  function freeze() {
+    const canvas = $("screen").querySelector("canvas");
+    if (!canvas) return;
+    $("screen").style.backgroundImage = `url(${canvas.toDataURL()})`;
+    screen.disconnect();
+  }
+
+  function listen() {
+    const news = new WebSocket(socket("/notices"));
+    news.onmessage = ({ data }) => {
+      const message = JSON.parse(data);
+      if ("refused" in message) {
+        $("refused").textContent = says.refused[message.refused];
+        clearTimeout(refusedTimer);
+        refusedTimer = setTimeout(() => { $("refused").textContent = ""; }, 6000);
+      } else {
+        state = message;
+        render();
+      }
+    };
+    news.onopen = () => { $("lost").hidden = true; };
+    news.onclose = () => {
+      if (state.result) return;  // the run is over, and its server with it
+      $("lost").hidden = false;
+      setTimeout(listen, 1000);
+    };
+  }
+
+  $("start").onclick = () => fetch("/start", { method: "POST" });
+  $("done").onclick = () => fetch("/done", { method: "POST", body: sentence.id });
+  $("skip").onclick = () => {
+    fetch("/skip", { method: "POST", body: sentence.id });
+    screen.focus();
+  };
+  $("toggle").onclick = () => {
+    $("reread").hidden = !$("reread").hidden;
+    screen.focus();
+  };
+  window.addEventListener("beforeunload", (event) => {
+    if (state.phase === "playing") event.preventDefault();
+  });
+  setInterval(() => {
+    if (state.phase === "playing" && !state.said) $("left").textContent = says.left(clock(Math.max(0, (endsAt - performance.now()) / 1000)));
+  }, 200);
+  listen();
+</script>

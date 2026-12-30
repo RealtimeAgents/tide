@@ -1,0 +1,38 @@
+{
+ "voice": "Qwen3-TTS 1.7B, Serena",
+ "said": {
+  "chrome_open": [
+   "打开谷歌浏览器"
+  ],
+  "youtube_open": [
+   "打开 YouTube"
+  ],
+  "searched": [
+   "搜周杰伦的《晴天》"
+  ],
+  "official_video": [
+   "放官方 MV"
+  ],
+  "ad_gone": [
+   "跳过广告"
+  ],
+  "half_volume": [
+   "视频声音调到一半"
+  ],
+  "full_screen": [
+   "全屏"
+  ],
+  "paused": [
+   "先停一下"
+  ],
+  "at_1_30": [
+   "跳到 1 分 30 秒"
+  ],
+  "film_plays": [
+   "继续放"
+  ],
+  "other_song": [
+   "换七里香"
+  ]
+ }
+}

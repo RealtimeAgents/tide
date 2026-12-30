@@ -1,0 +1,17 @@
+name: jiwa
+version: 0.9.5
+source: https://github.com/AryaBandhu/jiwa
+applications: [/Applications/Jiwa.app]
+# No microphone: this application comes without a recognizer, so it hears only with a model that takes sound.
+# It reads and arranges the windows through System Events, for which macOS asks the user first.
+permissions: [accessibility, screen, automation]
+models:
+  codex: gpt-6.1-terra
+  openrouter: openai/gpt-6.1-terra   # its own default there
+# Beside these it runs as it is delivered, which is hands-free. Nobody sits there to answer: what it
+# asks even so (before it sends, deletes for good, gives a permission or runs a dangerous command)
+# the user confirms. It stays the version named above and does not announce a newer one. It starts as it
+# does at login, in the menu bar, since its window would lie on the desktop.
+settings: {automatic_updates: false, start: at login}
+asks: true
+midway: true   # it drops what it is doing and turns to the new sentence; one that begins with "then" waits its turn

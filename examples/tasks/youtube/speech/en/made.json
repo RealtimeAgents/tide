@@ -1,0 +1,38 @@
+{
+ "voice": "Qwen3-TTS 1.7B, Serena",
+ "said": {
+  "chrome_open": [
+   "Open Chrome."
+  ],
+  "youtube_open": [
+   "Go to YouTube."
+  ],
+  "searched": [
+   "Search for Sunny Day by Jay Chou."
+  ],
+  "official_video": [
+   "Play the official music video."
+  ],
+  "ad_gone": [
+   "Skip the ad."
+  ],
+  "half_volume": [
+   "Set the video's volume to half."
+  ],
+  "full_screen": [
+   "Full screen."
+  ],
+  "paused": [
+   "Pause it for now."
+  ],
+  "at_1_30": [
+   "Jump to 1 minute 30 seconds."
+  ],
+  "film_plays": [
+   "Resume playing."
+  ],
+  "other_song": [
+   "Now play Common Jasmine Orange instead."
+  ]
+ }
+}

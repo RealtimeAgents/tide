@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Play a task</title>
+<style>
+  :root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #16181c; color: #e8e9eb; }
+  [hidden] { display: none !important; }
+  main { max-width: 34rem; margin: 0 auto; padding: 4vh 24px; }
+  h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 1rem; }
+  #before ul { border: 1px solid #33373e; border-radius: 6px; padding: 1rem 1.25rem 1rem 2.25rem; margin: 0 0 1.25rem; color: #b4b8bf; }
+  button { font: inherit; color: #fff; background: #2f6fde; border: 0; border-radius: 6px; padding: .6rem 1.6rem; cursor: pointer; }
+  button:disabled { background: #3a3f47; color: #b4b8bf; cursor: default; }
+  button.plain { padding: .25rem .9rem; background: #33373e; }
+  #place { color: #b4b8bf; }
+  #sentence { font-size: 2rem; line-height: 1.35; font-weight: 600; margin: .4rem 0 1.25rem; overflow-wrap: anywhere; }
+  #sentence.long { font-size: 1.05rem; line-height: 1.5; font-weight: 400; }
+  #goals { margin: 0 0 1.25rem; color: #b4b8bf; font-variant-numeric: tabular-nums; }
+  #goals .done { font-weight: 600; }
+  #said { list-style: none; margin: 2.5rem 0 0; padding: 1rem 0 0; border-top: 1px solid #33373e; color: #b4b8bf; }
+  #said:empty { display: none; }
+  #said li { display: flex; justify-content: space-between; gap: 1rem; }
+  #said span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .done { color: #7fce94; } .late, .skipped, .lost { color: #ffb86b; }
+  #lost { position: fixed; bottom: 0; left: 0; right: 0; padding: .6rem 1rem; background: #6b2b2b; }
+</style>
+
+<main>
+  <div id="before">
+    <h1 data-says="title"></h1>
+    <ul>
+      <li data-says="window"></li>
+      <li data-says="sentences"></li>
+      <li data-says="clock"></li>
+      <li data-says="kept"></li>
+    </ul>
+    <button id="start" data-says="start"></button>
+  </div>
+  <div id="playing" hidden>
+    <div id="place"></div>
+    <div id="sentence"></div>
+    <div id="goals" hidden></div>
+    <button id="done" data-says="finished"></button>
+    <button id="skip" class="plain" data-says="skip"></button>
+  </div>
+  <div id="after" hidden>
+    <h1 id="result"></h1>
+    <ul id="faults"></ul>
+    <span data-says="close"></span>
+  </div>
+  <ul id="said"></ul>
+</main>
+<div id="lost" data-says="gone" hidden></div>
+
+<script>
+  const ENGLISH = {
+    title: "Play a task",
+    window: "The other window is a Mac of its own. Work in it with your mouse and keyboard.",
+    sentences: "This page says one thing after another. When you have done one, the next comes by itself.",
+    clock: "Each is timed from when it appears. Nobody stops you when it takes long; press Skip if you cannot do it. Only one with goals, such as a game, ends when its time is up.",
+    kept: "Your clicks and keys are counted, and the screen is recorded.",
+    start: "Start",
+    skip: "Skip", finished: "I have finished",
+    place: (n, all) => `Sentence ${n} of ${all}`,
+    wait: "The next one comes in a moment",
+    best: (best) => `Best so far: ${best}. Goals:`,
+    done: "done", late: "done, too late", skipped: "skipped", lost: "no longer possible", over: "over",
+    ended: (best) => `, best ${best}`,
+    all: "All done in time",
+    some: (n, all) => `${n} of ${all} done in time`,
+    broken: "The run broke off. The terminal says why.",
+    close: "You can close this page.",
+    gone: "No connection to the run. If it was stopped, close this page.",
+  };
+  const CHINESE = {
+    title: "自己玩一道题",
+    window: "旁边那个窗口是一台单独的 Mac，直接用鼠标和键盘操作它。",
+    sentences: "这一页一句一句告诉你做什么。做到了，下一句会自己出来。",
+    clock: "每句话一出来就开始计时。做得慢也不会被打断，实在做不到就点“跳过”。只有带目标的（比如玩游戏）到时间就结束。",
+    kept: "会数你点了几下、按了几次键，也会录屏。",
+    start: "开始",
+    skip: "跳过", finished: "我做完了",
+    place: (n, all) => `第 ${n} 句，共 ${all} 句`,
+    wait: "等一下，马上出下一句",
+    best: (best) => `现在最好是 ${best}。目标：`,
+    done: "做到了", late: "做到了，超时", skipped: "跳过了", lost: "已经来不及了", over: "结束了",
+    ended: (best) => `，最好是 ${best}`,
+    all: "全部按时做到了",
+    some: (n, all) => `共 ${all} 项，按时做到 ${n} 项`,
+    broken: "这一局中断了，原因在终端里。",
+    close: "可以关掉这一页了。",
+    gone: "和这一局断开了。如果已经停掉，关掉这一页就行。",
+  };
+  const says = navigator.language.startsWith("zh") ? CHINESE : ENGLISH;
+  const parts = Object.fromEntries([...document.querySelectorAll("[id]")].map((part) => [part.id, part]));
+  const $ = (id) => parts[id];  // also of a part that floats
+  for (const place of document.querySelectorAll("[data-says]")) place.textContent = says[place.dataset.says];
+  document.title = says.title;
+  let now = null;  // the sentence to do, while there is one
+
+  function item(text, ...more) {
+    const line = document.createElement("li");
+    line.append(text, ...more);
+    return line;
+  }
+
+  function became({ text, became, took_s, goals, best }) {
+    const mark = document.createElement("span");
+    mark.className = became;
+    mark.textContent = says[became] + (goals && became !== "done" ? says.ended(best) : "")
+      + (took_s === null ? "" : ` · ${took_s.toFixed(1)} s`);
+    return item(text, mark);
+  }
+
+  function goal({ goal, reached }) {
+    const mark = document.createElement("span");
+    mark.className = reached ? "done" : "";
+    mark.textContent = ` ${goal}${reached ? " ✓" : ""}`;
+    return mark;
+  }
+
+  function render({ phase, starts_in_s, sentences, said, reached, points, faults }) {
+    $("before").hidden = phase !== "ready";
+    $("playing").hidden = phase !== "playing";
+    $("after").hidden = phase !== "over" && phase !== "broken";
+    now = phase === "playing" && said.at(-1)?.became === "now" ? said.at(-1) : null;
+    $("place").textContent = now ? says.place(said.length, sentences) : "";
+    $("sentence").textContent = now ? now.text : starts_in_s > 0 ? starts_in_s : said.length ? says.wait : "…";
+    $("sentence").className = now?.text.length > 80 ? "long" : "";
+    $("goals").hidden = !now?.goals;
+    $("goals").replaceChildren(...(now?.goals ? [says.best(now.best ?? 0), ...now.goals.map(goal)] : []));
+    $("skip").hidden = !now;
+    $("done").hidden = !now?.judged_once;
+    $("said").replaceChildren(...said.filter((one) => one.became !== "now").map(became));
+    $("result").textContent = phase === "broken" ? says.broken
+      : reached === points && !faults.length ? says.all : says.some(reached, points);
+    $("faults").replaceChildren(...faults.map((fault) => item(fault)));
+  }
+
+  function follow() {
+    const news = new EventSource("/news");  // it connects again by itself
+    news.onopen = () => { $("lost").hidden = true; };
+    news.onerror = () => { $("lost").hidden = false; };
+    news.onmessage = ({ data }) => {
+      const state = JSON.parse(data);
+      render(state);
+      if (state.phase === "over" || state.phase === "broken") {
+        news.close();
+        fetch("/seen", { method: "POST" });
+      }
+    };
+  }
+
+  // The machine's window can cover the whole screen. Where the browser can (Chrome), what this page
+  // shows moves to a small window that stays above all others, until somebody closes it.
+  async function float() {
+    const small = await window.documentPictureInPicture?.requestWindow({ width: 460, height: 260 });
+    if (!small) return;
+    const main = document.querySelector("main");
+    small.document.head.append(document.querySelector("style").cloneNode(true));
+    small.document.body.append(main);
+    small.addEventListener("pagehide", () => document.body.prepend(main));
+  }
+
+  $("start").onclick = () => {
+    $("start").disabled = true;
+    fetch("/start", { method: "POST" });
+    float();
+  };
+  $("skip").onclick = () => fetch("/skip", { method: "POST", body: now.id });
+  $("done").onclick = () => fetch("/done", { method: "POST", body: now.id });
+  follow();
+</script>

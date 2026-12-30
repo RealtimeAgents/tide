@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- DeskDive's typed session, which a person would have in a terminal.
+- launchd starts it, so that macOS looks at DeskDive's own permissions, not at those of its caller.
+- Unattended: nobody is there to confirm what DeskDive calls high-impact steps.
+- "<>" keeps the pipe it reads from open; with "<" it would end after the first sentence.
+- ThrottleInterval: launchd would wait up to ten seconds before it starts a session after a failed one. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>deskdive</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>exec /usr/local/bin/deskdive run --text-only --review-policy unattended &lt;&gt;~/.config/deskdive/input &gt;&gt;/logs/agent/deskdive/session.log 2&gt;&amp;1</string>
+  </array>
+  <key>ThrottleInterval</key>
+  <integer>1</integer>
+</dict>
+</plist>

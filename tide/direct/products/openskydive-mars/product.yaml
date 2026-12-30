@@ -1,0 +1,25 @@
+name: openskydive-mars   # several products are called OpenSkydive; this one is Mars-CRM-Agent's
+version: 0.1.67
+source: https://github.com/Mars-CRM-Agent/OpenSkydive
+applications: [/Applications/OpenSkydive.app]
+# No automation: it has scripts for Reminders, Pages and others, but the application is signed without
+# what macOS wants before it asks a person to allow that.
+permissions: [accessibility, screen, microphone]
+models:
+  # A ChatGPT plan reaches it only the other way round: Codex can use its single steps.
+  openrouter: google/gemini-3.5-flash-lite   # cheap, and measured by its authors; the one it suggests there calls no tools
+proxied: [openrouter]
+# Beside these it runs as it is delivered. A typed task it does in the background: the pointer and the
+# front window stay. For a spoken one it brings each application it works in to the front.
+# - Nothing switches off what it asks before it deletes, posts or sends something, or pays.
+# - Its authors' own model service is out of reach: it would fetch free credits there at each start, and
+#   hand a task over to that service's model when the chosen one fails.
+# - It stays the version named above.
+# - It hears with the local model it recommends for Chinese and English. Its default is macOS's own
+#   dictation, whose model it downloads itself at the first sentence, too late for a test.
+settings: {hosted_models: false, automatic_updates: false, recogniser: X-ASR zh-en}
+asks: true
+# It breaks off the step it is at and plans anew with both sentences; what is said, and only adds to the
+# task, it takes up after that step.
+midway: true
+speech: true   # while the left Control key is held

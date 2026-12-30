@@ -1,0 +1,15 @@
+name: anydive
+version: 0.1.0-preview.6
+source: https://github.com/jd-opensource/AnyDive
+applications: [/Applications/AnyDive.app]
+# No microphone: only its voice mode needs one, and nobody switches that on.
+permissions: [accessibility, screen]
+models:
+  # On a ChatGPT plan AnyDive works with the loop it has from Opensky; its own, Pilot, needs an API key.
+  codex: gpt-6.1-terra
+# Beside these it runs as it is delivered: it would only show what it would do (preview), and it asks
+# before every click, typing, most keys and writing a file. Nothing switches that off on a ChatGPT
+# plan.
+settings: {preview: false}
+asks: true
+midway: true   # it drops what it is doing and turns to the new sentence

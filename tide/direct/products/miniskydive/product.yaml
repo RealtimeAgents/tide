@@ -1,0 +1,11 @@
+name: miniskydive
+version: 0.2.0
+source: https://github.com/MiG-NJU/MiniSkydive
+applications: [/Applications/MiniSkydive.app]
+permissions: [accessibility, screen, microphone, automation]
+# It speaks to any OpenAI-compatible server and to no ChatGPT plan.
+models:
+  openrouter: deepseek/deepseek-v4.1-flash   # it has no default; its authors report results with this one
+# It runs as it is delivered, which includes shell commands: the model may run them without asking.
+proxied: [openrouter]
+midway: true   # it drops what it is doing and turns to the new sentence

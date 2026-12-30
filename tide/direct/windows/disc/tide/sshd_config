@@ -1,0 +1,7 @@
+AuthorizedKeysFile /c/tide/authorized_keys
+StrictModes no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PidFile none
+MaxSessions 100
+ForceCommand exec bash /c/tide/command.sh

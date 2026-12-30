@@ -1,0 +1,108 @@
+[project]
+name = "realtime-tide"
+version = "0.1.0"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.12"
+dependencies = [
+    "harbor==0.25.0",
+    # The viewer's model prices (evaluation/harbor/beneath.py).
+    "litellm==1.106.1",
+    "pydantic>=2.12",
+    "pyyaml>=6.0",
+    "pillow>=10.0",
+    "requests>=2.31",
+    "websockets>=11.0",
+    # The agent interface server (interface/server.py).
+    "starlette==1.7.0",
+    "uvicorn==0.54.0",
+    # Its MCP entrance, for command-line agents (interface/mcp.py).
+    "mcp==2.3.0",
+    # The harness hash reads the installed requirements' markers (evaluation/config.py).
+    "packaging",
+    # The upload's settings in .env (evaluation/submission.py); harbor brings it too.
+    "python-dotenv",
+]
+
+[project.scripts]
+tide = "tide.evaluation.harbor.cli:main"
+
+[dependency-groups]
+dev = ["ruff"]
+
+[build-system]
+requires = ["setuptools>=77.0"]  # the first that reads `license` as a name
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["tide*"]
+
+[tool.setuptools.package-data]
+# The released harness's version and hash (tide/evaluation/config.py harness_lock).
+"tide" = ["harness_release.toml", "desktops/**/*"]
+"tide.sandbox" = ["images/**/*", "guest_server/requirements.in", "guest_server/requirements.txt"]
+"tide.evaluation.harbor" = ["viewer_assets/*.js"]
+"tide.direct" = ["mac_server.in", "mac_server.txt", "product.def", "grant.sh", "relay.pl", "*.js", "human.html", "apps/**/*", "products/**/*"]
+"tide.direct.windows" = ["provision.sh", "disc/**/*"]
+"tide.interface" = ["*.html"]
+"tide.tasks" = ["assets/*"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["**/__pycache__/*", "**/*.pyc", "**/*.pyo"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+# Framework code reads the time and waits only through the episode clock (tide/clock.py), so a
+# fake clock can run an episode.
+[tool.ruff.lint]
+extend-select = ["TID251"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"time.time".msg = "read the time from the episode clock (clock.py)"
+"time.time_ns".msg = "read the time from the episode clock (clock.py)"
+"time.monotonic".msg = "read the time from the episode clock (clock.py)"
+"time.monotonic_ns".msg = "read the time from the episode clock (clock.py)"
+"time.perf_counter".msg = "read the time from the episode clock (clock.py)"
+"time.perf_counter_ns".msg = "read the time from the episode clock (clock.py)"
+"datetime.datetime.now".msg = "read the time from the episode clock (clock.py)"
+"datetime.datetime.utcnow".msg = "read the time from the episode clock (clock.py)"
+"time.sleep".msg = "wait with Clock.sleep"
+"threading.Timer".msg = "start timers with Clock.timer"
+"asyncio.sleep".msg = "record the wait, then await asyncio.to_thread(clock.wait, cancel, seconds)"
+"asyncio.wait_for".msg = "bound waits with Clock.wait_for"
+"asyncio.timeout".msg = "bound waits with Clock.wait_for"
+"asyncio.timeout_at".msg = "bound waits with Clock.wait_for"
+"asyncio.new_event_loop".msg = "make loops with Clock.new_event_loop, so loop.time() is the clock's"
+"asyncio.run".msg = "make loops with Clock.new_event_loop, so loop.time() is the clock's"
+
+[tool.ruff.lint.per-file-ignores]
+# The clock module makes these calls for everyone else.
+"tide/clock.py" = ["TID251"]
+# An agent outside: the episode's clock is not its own.
+"examples/*" = ["TID251"]
+# Outside an episode or outside the runner process: image and container setup, the guest server
+# inside the sandbox, Harbor trials and results, and submission.
+"tide/sandbox/apptainer.py" = ["TID251"]
+"tide/sandbox/guest_server/server.py" = ["TID251"]
+"tide/sandbox/own_network.py" = ["TID251"]
+# It measures by how much the real clock runs away from a machine.
+"tide/sandbox/watch.py" = ["TID251"]
+"tide/evaluation/launch.py" = ["TID251"]
+"tide/evaluation/harbor/integration.py" = ["TID251"]
+"tide/direct/*.py" = ["TID251"]
+"tide/direct/{apps,products}/*" = ["ALL"]
+# The desktop: Chrome's start before the episode, and the screen recording, whose timing
+# (recording-timing.json) is written in real time during the episode to line up with ffmpeg's
+# frame times. It times the recording only and is not scored.
+"tide/sandbox/desktop.py" = ["TID251"]
+# Runs in the sandbox, before the episode, or for an instant.
+"tide/sandbox/desktop_in_guest.py" = ["TID251"]
+# The browser clock's frame waits (cdp_advance_rendered_frame, await_render_fence), and the browser
+# game's waits for its page and its episode origins: the tasks call them without an episode clock.
+"tide/sandbox/browser/clock.py" = ["TID251"]
+"tide/tasks/browser_game.py" = ["TID251"]
+# The start of a task's server and page, before the first sentence, and of its Chrome.
+"tide/tasks/serve.py" = ["TID251"]
+"tide/tasks/chrome.py" = ["TID251"]

@@ -1,0 +1,13 @@
+name: lighten
+version: 0.1.0
+source: https://github.com/RealtimeAgents/lighten
+# No ChatGPT plan: 0.1.0 breaks on Linux when it reads the sign-in out of the keyring for its first call.
+models:   # the one the application itself starts with on this account
+  openrouter: openai/gpt-6.1-terra
+  openai:   # --model names it
+# Lighten for Linux is a preview whose window takes no sentence from another program: it has no MCP and no
+# command `lighten` yet. So a sentence goes to its other program, ra-desktop, which does one task without
+# any window, with the settings and keys of the application. Each sentence is a task of its own there: one
+# that comes while it works waits, and none is remembered.
+# Beside these it runs as it is delivered; configure.py says what each is for.
+settings: {program: ra-desktop, confirmations: false, attended: false, rounds: unlimited, memory: false, secrets: keyring}

@@ -1,0 +1,4 @@
+/* The versions of glibc's two kinds of condition variables on x86-64 (preload.c). Everything else that
+   worldclock.so defines has no version and answers for all of them. */
+GLIBC_2.2.5 { };
+GLIBC_2.3.2 { } GLIBC_2.2.5;

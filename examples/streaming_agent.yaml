@@ -1,0 +1,5 @@
+# streaming_agent.py as an agent: what a run records of it, and what starts it for each episode.
+name: streaming-example
+version: "1"
+observation: screenshot
+command: python {folder}/streaming_agent.py --env {address} --token {token}

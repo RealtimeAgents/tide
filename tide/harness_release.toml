@@ -1,0 +1,5 @@
+# The released harness: its version and the hash `tide suites` printed for it, which a release sets
+# here. A tide whose sources or installed runtime dependencies hash otherwise reports
+# "<version>+dev". This file is outside the hash (evaluation/config.py).
+version = "0.1"
+hash = "768e0faa8362e6b707081eecffefe298e0a5b2f390e118a75401cf317780be31"

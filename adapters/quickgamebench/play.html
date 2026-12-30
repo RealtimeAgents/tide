@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QuickGameBench</title>
+<style>
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<!-- QuickGameBench's own player with one of its games, in a frame as on its homepage: the game alone, with no
+     links that lead away. This page is loaded when the game may begin (held_page.py). It presses Start as soon as
+     the game is ready, and keeps in window.played what the game says of itself after each step, for grade.py. -->
+<iframe></iframe>
+<script>
+// Chrome goes on showing the page before for half a second after a load: in the sandbox a game that began at once was
+// on the screen 0.53 to 0.72 s after it. Begun later, none of the game passes unseen.
+const SEEN_MS = 750;
+const player = document.querySelector("iframe");
+player.src = `games/${location.search.slice(1)}`;
+const waiting = setInterval(() => {
+  // The player runs the game in a frame of its own.
+  const game = player.contentDocument.querySelector("iframe")?.contentWindow.realtimeEnv;
+  if (!game || performance.now() < SEEN_MS) return;
+  clearInterval(waiting);
+  const { reset, step } = game, frame = 1000 / game.fps;
+  let began, late = 0;
+  const keep = state => {
+    window.played = { page: performance.timeOrigin, late_frames: late, ...state };
+    return state;
+  };
+  game.reset = seed => {
+    const state = reset.call(game, seed);
+    began = performance.now();
+    // The first picture is on the screen when the frame after it begins.
+    requestAnimationFrame(() => requestAnimationFrame(() => { window.shown = true; }));
+    return keep(state);
+  };
+  game.step = action => {
+    const state = step.call(game, action);
+    // As its server counts them: not done before the next one was due.
+    if (performance.now() - began > (state.frame + 1) * frame) late++;
+    return keep(state);
+  };
+  player.contentDocument.getElementById("overlay").click();
+}, 10);
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+name: open-skydive-valen   # Valen-Team's; others have published an Open Skydive as well
+version: 0.6.7
+source: https://github.com/Valen-Team/open-skydive
+applications: [/Applications/Open Skydive.app]
+permissions: [accessibility, screen]
+models:
+  codex: gpt-6.1-terra
+# Beside these it runs as it is delivered. Nobody sits there to answer: it has its widest mode, Turbo,
+# and what it asks even there (before it deletes, sends or publishes, types into a terminal or types
+# several lines) the user confirms.
+# A sentence that comes while it works makes it pause. Some words ("stop", "instead", "also") tell it
+# whether that ends, changes or adds to the task. For others it asks a second model, which a ChatGPT plan
+# does not bring, and without one its user. That question is not answered for it: it has stopped by itself.
+settings: {approvals: turbo}
+asks: true
+midway: true

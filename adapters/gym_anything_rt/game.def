@@ -1,0 +1,8 @@
+# Python alone, for the game's server. The game is in the task's folder, of which tide puts a copy beside it,
+# and its scripts look for it at /workspace, which server.py sets up. The base is Docker's own image from
+# Amazon's registry, as Docker Hub gives a computer that has no account only 100 in six hours.
+Bootstrap: docker
+From: public.ecr.aws/docker/library/python:3.12-slim
+
+%post
+    ln -s /tmp/workspace /workspace

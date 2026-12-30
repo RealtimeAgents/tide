@@ -1,0 +1,5 @@
+# mcp_agent.py as an agent: what a run records of it, and what starts it for each episode.
+name: mcp-example
+version: "1"
+observation: screenshot
+command: python {folder}/mcp_agent.py {address} {token}

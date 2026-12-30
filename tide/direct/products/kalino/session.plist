@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Kalino's typed session, which a person would have in a terminal.
+- launchd starts it, so that macOS looks at Kalino's own permissions, not at those of its caller.
+- script gives it a terminal: without one Kalino does a single request and quits.
+- cat stands between the named pipe and script, which takes a named pipe of macOS for a broken terminal.
+  "<>" keeps that pipe open; with "<" the session would end after the first sentence.
+- NO_COLOR keeps the terminal's text free of colours, for control.py to read. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>kalino</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-c</string>
+    <string>exec /usr/bin/script -q /dev/null ~/.local/bin/kalino start --no-mic --dangerously-skip-approvals all --out /logs/agent/kalino &lt; &lt;(exec cat &lt;&gt;~/.kalino/input) &gt;&gt;/logs/agent/kalino/terminal.log 2&gt;&amp;1</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>NO_COLOR</key>
+    <string>1</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+</dict>
+</plist>

@@ -1,0 +1,17 @@
+name: open-skydive-anil   # several projects are called Open Skydive; this one is Anil-matcha's
+version: 0.1.4            # of the release; the application in it calls itself 0.2.0
+source: https://github.com/Anil-matcha/open-skydive
+applications: [/Applications/OpenSkydive.app]
+permissions: [accessibility, screen, microphone, input, automation]
+models:
+  codex: gpt-6.1-terra
+  openrouter: google/gemini-3.1-flash-lite   # the application's own default there
+proxied: [openrouter]
+# It runs in its Drive mode, which uses the mouse and the keyboard like a person: the clicks of its
+# Background mode, the one it is delivered in, do not reach the pages in Chrome. Nobody sits there to
+# answer: it does not ask before it sends or deletes something. Beside these it runs as it is
+# delivered, and gives a sentence up after 6 turns or 120 seconds.
+# A sentence comes through the socket of its MCP server. That refuses one while another is worked on,
+# and the model is not told of earlier ones, as it is of those typed or spoken to the application.
+settings: {mode: drive, confirmations: false}
+asks: true   # with that setting it asks nothing

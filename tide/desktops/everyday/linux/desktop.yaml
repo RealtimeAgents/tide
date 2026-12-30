@@ -1,0 +1,13 @@
+# The everyday desktop on Linux: the Mac's (../macos), with the programs of the sandbox's image and without
+# the chat, which there is for macOS alone. The page is in a browser of its own, so that Chrome shows
+# nothing until somebody opens it.
+prepare: prepare.sh
+files:
+  ../files/购物清单.txt: ~/Documents/购物清单.txt
+  ../files/番茄炒蛋.html: ~/Documents/番茄炒蛋.html
+windows: # from front to back
+  - {app: NetSurf Web Browser, open: ~/Documents/番茄炒蛋.html, title: 番茄炒蛋, at: [60, 60, 1160, 860]}
+  - {app: Mousepad, open: ~/Documents/购物清单.txt, title: 购物清单, at: [1200, 150, 660, 560]}
+  - {app: Thunar File Manager, open: ~/Downloads, minimised: true}
+running: # without a window
+  - {app: Google Chrome, arguments: [--no-startup-window]}

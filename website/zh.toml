@@ -1,0 +1,62 @@
+# The Chinese site; build.py runs it. The two files have the same pages in the same order.
+[project]
+site_name = "Tide"
+site_description = "在不等人的任务上测试 AI agent"
+site_url = "https://realtimeagents.github.io/tide/zh/"
+repo_url = "https://github.com/RealtimeAgents/tide"
+edit_uri = "edit/main/docs/zh/"
+docs_dir = "zh"
+site_dir = "site/zh"
+use_directory_urls = false
+nav = [
+  { "首页" = "index.md" },
+  { "使用指南" = [
+    { "准备电脑" = "get_started.md" },
+    { "运行评测" = "evaluation.md" },
+    { "接入 agent" = "connect_an_agent.md" },
+    { "测试自己的产品" = "test_your_product.md" },
+    { "测试成品应用" = "direct.md" },
+    { "提交成绩" = "package.md" },
+    { "编写任务" = "write_a_task.md" },
+  ] },
+  { "我们的基准" = [
+    { "Realtime-Bench" = "our_benchmarks/realtime_bench.md" },
+  ] },
+  { "外部基准" = [
+    { "总览" = "benchmarks/index.md" },
+    { "实时游戏" = ["benchmarks/quickgamebench.md", "benchmarks/gamedojo.md", "benchmarks/gameworld.md", "benchmarks/gym_anything_rt.md", "benchmarks/skydive_arena.md"] },
+    { "动态网页" = ["benchmarks/dynacu_bench.md", "benchmarks/webgames.md", "benchmarks/miniwob.md", "benchmarks/duplexcua_bench.md"] },
+    { "桌面办公" = ["benchmarks/osworld.md", "benchmarks/osworld2.md", "benchmarks/os_omni.md", "benchmarks/os_omni_linux.md", "benchmarks/os_omni_windows.md"] },
+    { "macOS" = ["benchmarks/macosworld.md", "benchmarks/macagentbench.md", "benchmarks/macarena.md"] },
+  ] },
+  { "参考" = [
+    { "选项与文件" = "reference.md" },
+  ] },
+]
+
+[project.theme]
+language = "zh"
+custom_dir = "theme" # the line at the top of every page
+logo = "images/tide-icon.svg"
+favicon = "images/tide-icon.svg"
+features = ["announce.dismiss", "navigation.sections", "navigation.top", "navigation.footer", "search.highlight", "content.code.copy", "content.action.edit", "toc.follow"]
+
+[[project.theme.palette]]
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "深色"
+
+[[project.theme.palette]]
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "浅色"
+
+[[project.extra.alternate]]
+name = "English"
+link = "/tide/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "中文"
+link = "/tide/zh/"
+lang = "zh"

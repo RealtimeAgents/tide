@@ -1,0 +1,68 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>GameWorld</title>
+<style>
+  body { margin: 0; height: 100vh; overflow: hidden; background: #000 }
+  /* The size GameWorld's browser has, as many games lay themselves out by it; made as large as fits. White, as a
+     page is that has no colour of its own. */
+  iframe { position: absolute; border: 0; width: 1280px; height: 720px; transform-origin: 0 0; background: #fff }
+</style>
+<iframe src="{game}"></iframe>
+<script>
+const frame = document.querySelector("iframe"), game = () => frame.contentWindow
+const call = script => game().eval(`(${script})()`)
+const seconds = s => new Promise(done => setTimeout(done, s * 1000))
+const HOOKS = {}  // GameWorld's own scripts, by the names they have there (adapter.py)
+
+const world = { phase: "loading" }  // then: ready, playing, resetting; or broken, with the reason in why
+
+function fit() {
+  const scale = Math.min(innerWidth / 1280, innerHeight / 720)
+  const [left, top] = [(innerWidth - 1280 * scale) / 2, (innerHeight - 720 * scale) / 2]
+  frame.style.transform = `translate(${left}px, ${top}px) scale(${scale})`
+}
+onresize = fit
+fit()
+
+// The keyboard is the game's, also after a click beside it.
+onfocus = () => game().focus()
+onmousedown = event => { event.preventDefault(); game().focus() }
+
+/* As GameWorld's BrowserReadinessGate: the game says that it can be played, and has 0.1 s more. */
+async function playable() {
+  for (const until = Date.now() + 60000; Date.now() < until; await seconds(0.05)) {
+    const state = call(HOOKS.GET_GAME_STATE_SCRIPT)
+    if (state && (state.is_actionable ?? ["ready", "playing"].includes(state.status))) return seconds(0.1)
+  }
+  throw new Error("the game could not be played within 60 s")
+}
+
+/* What the grade asks for. It never waits for an answer: a reset is over when the phase says so. */
+function look() {
+  return { ...world, state: world.phase == "playing" ? call(HOOKS.GET_GAME_STATE_SCRIPT) : null }
+}
+
+function begin() {
+  world.phase = "playing"
+  return call(HOOKS.RESUME_GAME_SCRIPT).ok
+}
+
+function reset() {
+  world.phase = "resetting"
+  carefully(async () => {
+    if (!await call(HOOKS.RESET_GAME_API_SCRIPT)) throw new Error("the game refused to start anew")
+    await playable()
+    world.phase = "playing"
+  })
+}
+
+const carefully = what => what().catch(error => Object.assign(world, { phase: "broken", why: String(error) }))
+
+onload = () => carefully(async () => {
+  game().focus()
+  await call(HOOKS.INIT_GAME_API_SCRIPT)
+  await playable()
+  if (!call(HOOKS.PAUSE_GAME_SCRIPT).ok) throw new Error("the game did not stand still")
+  world.phase = "ready"
+})
+</script>

@@ -1,0 +1,20 @@
+# An everyday desktop, like that of a computer in use. A task's desktop.yaml has it with `like: everyday`
+# and adds its own things. WeChat is an application of ours (mac/apps/mock-wechat), which has to be put on
+# the image; --benchmark leaves out its menu item that sets the chats back.
+files:
+  ../files/购物清单.txt: ~/Documents/购物清单.txt
+  ../files/番茄炒蛋.html: ~/Documents/番茄炒蛋.html # a page that stays the same, unlike a real site
+windows: # from front to back
+  - {app: Safari, open: ~/Documents/番茄炒蛋.html, title: 番茄炒蛋, at: [60, 60, 1160, 860]}
+  - {app: WeChat, arguments: [--benchmark], at: [20, 430, 880, 560]}
+  - {app: TextEdit, open: ~/Documents/购物清单.txt, title: 购物清单, at: [1200, 150, 660, 560]}
+  - {app: Finder, open: ~/Downloads, minimised: true}
+running: # without a window; Chrome opens the port it is watched on only when it starts
+  - app: Google Chrome
+    arguments:
+      - --no-startup-window
+      - --remote-debugging-port=9230
+      - --user-data-dir=~/Library/Application Support/Google/Chrome-tide
+      - --no-first-run
+      - --no-default-browser-check
+      - --autoplay-policy=no-user-gesture-required

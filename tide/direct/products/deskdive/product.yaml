@@ -1,0 +1,13 @@
+name: deskdive
+version: 0.5.2
+source: https://github.com/lymvista/DeskDive
+applications: [/usr/local/bin/deskdive]
+permissions: [accessibility, screen, input]
+models:
+  openrouter: anthropic/claude-haiku-5.5   # cheap, sees images; the application suggests none there
+# Beside this it runs as it is delivered: nobody sits there to confirm what it calls high-impact steps.
+# Its memory of earlier sessions is off by default. It gives a sentence up after 60 seconds, also by
+# default (control.model_timeout_secs in its settings).
+proxied: [openrouter]
+settings: {review_policy: unattended}
+midway: true   # it drops what it is doing and turns to the new sentence

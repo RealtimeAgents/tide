@@ -1,0 +1,4 @@
+# A computer in use: a page and a note are open, and Chrome has no window until somebody opens it.
+files:
+  files/lemon-pasta.html: ~/Documents/lemon-pasta.html # a page that stays the same, unlike a real site
+  files/Shopping list.txt: ~/Documents/Shopping list.txt

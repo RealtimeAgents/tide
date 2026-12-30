@@ -1,0 +1,18 @@
+name: personal-agent-os
+version: 1.0.0-c82fa5a   # it has no releases; this commit is its nightly update of 29 December 2026
+source: https://github.com/coderexpert123/personal-agent-os
+applications: [/Users/admin/Applications/Live Mode.app]
+# What its guide has the user allow (docs/LIVE-MODE.md, section 9). Without the microphone it does not start.
+permissions: [accessibility, screen, microphone]
+models:
+  # What "opus" means to Claude Code today, and that is what live mode asks for. Which element to press, and what a
+  # sentence is about, TypeSafe's Jev decides, on the same account.
+  openrouter: anthropic/claude-opus-5.6
+proxied: [openrouter]   # both models
+# It is built from its source (install.sh). A sentence comes the way it has for typed words, without a microphone (live.py).
+# Beside this it runs as it is delivered: in live mode, without its "Full access", so it neither pays nor orders. Its keys
+# would be Claude Code's own sign-in and one of TypeSafe's; here both models are asked at OpenRouter, which knows Jev
+# 1.16.0 as jev-1.16 (start.sh).
+settings: {mode: live, full_access: false, second_model: jev-1.16}
+asks: true
+midway: true   # it takes the new sentence into what it is doing

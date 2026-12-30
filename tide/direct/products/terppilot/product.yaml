@@ -1,0 +1,19 @@
+name: terppilot
+version: 0.2.0   # of the application for macOS, which is numbered apart from the one for Windows
+source: https://github.com/OnlyTerp/TerpPilot
+applications: [/Applications/TerpPilot.app]
+permissions: [accessibility, screen, microphone, automation, calendars, reminders, folders]
+models:
+  codex: gpt-6.1-terra
+  openrouter: openai/gpt-6.1-terra   # it offers OpenRouter in its first window, but suggests no model there
+# Beside these it runs as it is delivered, which means that the model reads the words and controls of
+# the window in front and gets no pictures: those are off until a person turns them on. No setting keeps
+# it from asking before it sends, deletes or installs something or runs a command.
+settings: {recogniser: Qwen3-ASR-0.6B}
+asks: true
+midway: true   # it does the new sentence next; "stop" and corrections ("no wait, make that four") at once
+# In Chinese or English: a tap on its talk key opens a call that stays open while it works. By default
+# Apple's SpeechTranscriber listens, which macOS lacks in a virtual machine. So it has what its settings
+# offer in place of that, a speech server of the user's own: llama.cpp's, in the same machine. While
+# TerpPilot says an answer aloud it hears "stop" alone.
+speech: true

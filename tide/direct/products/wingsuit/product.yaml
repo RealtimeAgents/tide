@@ -1,0 +1,21 @@
+name: wingsuit
+version: 0.1.4
+source: https://github.com/loperdev/wingsuit
+applications: [/Applications/Wingsuit.app]
+# While it lacks the microphone or speech recognition it opens a window about that at every start.
+permissions: [accessibility, screen, microphone, speech-recognition, automation]
+# It takes keys and local models, and no ChatGPT plan.
+models:
+  openrouter: openai/gpt-6.2-sol   # the application's own default there
+# Beside these it runs as it is delivered, so without the helper for Chrome that a person can add.
+# Nobody sits there to answer: "Trusting" is the mode that asks least. It still asks before it works
+# in an application for the first time, deletes something, or sends something once it has read a page
+# or a document. The debug log is also what lets control.js give it a sentence. The microphone stays closed,
+# except with --speech.
+proxied: [openrouter]
+settings: {autonomy: trusting, debug_log: true, microphone: false}
+asks: true
+midway: true   # it drops what it is doing and turns to the new sentence
+# While its talk key is held, by the speech recognition of macOS. It listens for British English and
+# offers no other language.
+speech: true

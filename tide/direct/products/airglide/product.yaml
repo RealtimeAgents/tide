@@ -1,0 +1,25 @@
+name: airglide
+version: 0.2.3
+source: https://github.com/castor639/airglide
+applications: [/Applications/Airglide.app]
+permissions: [accessibility, screen, microphone, speech-recognition]
+# It speaks to any server with OpenAI's chat completions and to no ChatGPT plan.
+models:
+  openrouter: openai/gpt-6-luna   # it has no default there; its authors report results with this one
+proxied: [openrouter]
+# Beside these it runs as it is delivered. A new model may neither see the screen nor act until a person
+# switches that on, and nobody sits there to answer: it acts without asking each time. What it asks even
+# so (before it types, presses a key or clicks where it knows no control, before it sends, deletes or
+# changes a setting) the user confirms. It gives a sentence up after ten steps, also by default.
+# Many sentences never reach the model, because it follows rules of its own for them: "open" and an
+# application (also at the start of a longer sentence), "click" and a name, "type" and a text, common
+# shortcuts such as "new tab", "copy" and "scroll down", sums, charts, drawings, notes.
+# Its microphone is on only when it is spoken to. Its recogniser is macOS's own, on the Mac itself, which
+# works only while Dictation is switched on. It hears one language at a time and is told which.
+settings:
+  {screen_context: true, desktop_actions: true, ask_each_time: false, dictation: true, language: the_users}
+asks: true
+# A new sentence waits until the one under way is done. One that begins with "actually", "no," or "wait,"
+# replaces it, and one with "also" or "meanwhile" goes to a second assistant at once.
+midway: true
+speech: true   # once its microphone is switched on it goes on listening, also while it works

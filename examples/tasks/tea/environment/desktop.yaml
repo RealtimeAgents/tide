@@ -1,0 +1,4 @@
+# A page of the task's own, and nothing else on the desktop.
+serve:
+  command: [python3, server.py]
+  begin: /begin

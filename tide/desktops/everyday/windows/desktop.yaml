@@ -1,0 +1,18 @@
+# The everyday desktop on Windows: the Mac's (../macos), with what Windows has for each and without the chat,
+# which there is for macOS alone. The page is in Edge, so that Chrome shows nothing until somebody opens it.
+files:
+  ../files/购物清单.txt: ~/Documents/购物清单.txt
+  ../files/番茄炒蛋.html: ~/Documents/番茄炒蛋.html
+windows: # from front to back
+  - {app: Microsoft Edge, open: ~/Documents/番茄炒蛋.html, title: 番茄炒蛋, at: [60, 60, 1160, 860]}
+  - {app: Notepad, open: ~/Documents/购物清单.txt, title: 购物清单, at: [1200, 150, 660, 560]}
+  - {app: File Explorer, open: ~/Downloads, minimised: true}
+running: # without a window, and with the port it is watched on (direct/windows/desktop.py)
+  - app: Google Chrome
+    arguments:
+      - --no-startup-window
+      - --remote-debugging-port=9230
+      - --user-data-dir=~/AppData/Local/Google/Chrome-tide
+      - --no-first-run
+      - --no-default-browser-check
+      - --autoplay-policy=no-user-gesture-required

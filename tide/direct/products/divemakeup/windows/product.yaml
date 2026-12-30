@@ -1,0 +1,11 @@
+name: divemakeup
+version: 0.10.2
+source: https://github.com/web-casa/divemakeup
+# It can take a ChatGPT plan through the Codex CLI too. This version does not work with it: it takes its own prompt for
+# the plan's answer.
+models:
+  openrouter: google/gemini-3.8-flash   # the first it offers there after openrouter/free, which is another model each time
+# Beside this it runs as it is delivered. Nobody sits there to answer; in this mode it asks nothing.
+# A sentence that comes while it works on another is refused. Its calls go to OpenRouter as ever and not through
+# tide, so nobody counts them: at an address of this machine it expects another kind of model.
+settings: {approval_tier: full_auto}

@@ -1,0 +1,16 @@
+name: open-skydive-anil   # several projects are called Open Skydive; this one is Anil-matcha's
+version: 0.1.4
+source: https://github.com/Anil-matcha/open-skydive
+models:
+  codex: gpt-6.1-terra
+  openrouter: google/gemini-3.1-flash-lite   # the application's own default there
+proxied: [openrouter]
+# On Windows it is a server, and a command that takes one sentence; its window there only runs that
+# command. The command only shows what it would do, unless it is told to act: then it is in its Background
+# mode, which leaves the pointer and the front window alone, and can act in one application, which it sees
+# alone. A person names the application they look at; control.py names the one in front when the sentence
+# comes.
+# Nobody sits there to answer: it does not ask before it sends or deletes something. It gives a sentence
+# up after 6 turns or 120 seconds, by default.
+settings: {mode: background, application: in_front, confirmations: false}
+asks: true   # with that setting it asks nothing

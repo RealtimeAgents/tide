@@ -1,0 +1,7 @@
+prepare: prepare.sh
+windows: # from front to back; the page is in a browser of its own, so that Chrome shows nothing yet
+  - {app: NetSurf Web Browser, open: ~/Documents/lemon-pasta.html, title: Lemon pasta, at: [60, 60, 1160, 860]}
+  - {app: Mousepad, open: ~/Documents/Shopping list.txt, title: Shopping list, at: [1200, 150, 660, 560]}
+  - {app: Thunar File Manager, open: ~/Downloads, minimised: true}
+running: # without a window
+  - {app: Google Chrome, arguments: [--no-startup-window]}

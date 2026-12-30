@@ -1,0 +1,9 @@
+# Claude Code as an agent, over MCP. Write the version that `claude --version` prints. --model MODEL has it play with
+# another model and --effort high think more.
+name: claude-code
+version: "2.1.354"
+models:
+  - model: anthropic/claude-sonnet-5-6
+    role: main
+observation: screenshot
+command: sh {folder}/claude_code.sh {address} {token} {model} {effort}

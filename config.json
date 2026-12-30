@@ -1,0 +1,8 @@
+{
+  "register_url": "https://realtimeagents.org/api/episodes",
+  "upload_url": "https://realtimeagents.org/api/submissions",
+  "benches": [
+    "realtime-bench",
+    "realtime-bench-desktop"
+  ]
+}

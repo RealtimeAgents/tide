@@ -1,0 +1,16 @@
+name: skydive
+version: 26.1222.1002638   # it comes with the ChatGPT application, here with 26.1218.51550 of that
+source: https://openai.com/index/meet-skydive/
+# ChatGPT runs it from a copy in its own folder, where install.sh puts it.
+applications: [/Users/admin/.codex/skydive/Skydive.app]
+permissions: [accessibility, screen, microphone]
+# It takes no key, and lets nobody choose the model. This is what the application calls it; OpenAI says that
+# it is GPT-6.1 Terra.
+models:
+  codex: sd-fast
+# It runs as it is delivered. What its model uses it tells nobody. An account has one session of it at a time:
+# its episodes cannot run side by side, nor while somebody uses Skydive with that account elsewhere.
+midway: true   # it takes a new sentence at any time, also as a correction of what it is doing
+asks: true     # before a payment or a security setting
+hand: true     # a sentence is sent with the machine's own mouse and keyboard
+speech: true   # its microphone stays on; the model itself hears the voice, in any language

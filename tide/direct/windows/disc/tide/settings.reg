@@ -1,0 +1,120 @@
+Windows Registry Editor Version 5.00
+
+; Settings of the machine and of its user, whose profile is copied from the default one at the first sign-in.
+; install.cmd has the three files of the registry open under these names, before Windows has ever run: only then
+; can its protection be switched off without its objecting.
+
+; The driver behind every console starts with Windows, and not when the first console program does: tide's server is
+; started at the sign-in by conhost.exe itself (first.ps1), which finds no path to a driver that is not there.
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\condrv]
+"Start"=dword:00000001
+
+; No questions of the user account control, for whom is an administrator.
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System]
+"ConsentPromptBehaviorAdmin"=dword:00000000
+"PromptOnSecureDesktop"=dword:00000000
+"EnableFirstLogonAnimation"=dword:00000000
+
+; Defender with its scans and its drivers, and what tells that it is off.
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\WinDefend]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\WdFilter]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\WdBoot]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\WdNisDrv]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\WdNisSvc]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\Sense]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\webthreatdefsvc]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\webthreatdefusersvc]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\wscsvc]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Microsoft\Windows\CurrentVersion\Run]
+"SecurityHealth"=-
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Policies\Microsoft\Windows Defender]
+"DisableAntiSpyware"=dword:00000001
+
+; SmartScreen, and Smart App Control, which asks about programs through Defender: without that every installer of
+; the kind MSI would wait two minutes for each of its packages.
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Control\CI\Policy]
+"VerifiedAndReputablePolicyState"=dword:00000000
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Policies\Microsoft\Windows\System]
+"EnableSmartScreen"=dword:00000000
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer]
+"SmartScreenEnabled"="Off"
+
+; Updates: of Windows, of the Store's applications, of Edge and of Chrome
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU]
+"NoAutoUpdate"=dword:00000001
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\wuauserv]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\UsoSvc]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\WaaSMedicSvc]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Policies\Microsoft\WindowsStore]
+"AutoDownload"=dword:00000002
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\edgeupdate]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\edgeupdatem]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Policies\Google\Update]
+"UpdateDefault"=dword:00000000
+"AutoUpdateCheckPeriodMinutes"=dword:00000000
+
+; What works in the background and is of no use here: reports to Microsoft, and reading ahead. The clock stays
+; this computer's.
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\DiagTrack]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\SysMain]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Services\W32Time]
+"Start"=dword:00000004
+[HKEY_LOCAL_MACHINE\tide-SYSTEM\ControlSet001\Control\Power]
+"HibernateEnabled"=dword:00000000
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Policies\Microsoft\Windows\OneDrive]
+"DisableFileSyncNGSC"=dword:00000001
+[HKEY_LOCAL_MACHINE\tide-USER\Software\Microsoft\Windows\CurrentVersion\Run]
+"OneDriveSetup"=-
+
+; First-run pages, advice and advertisements
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Policies\Microsoft\Windows\OOBE]
+"DisablePrivacyExperience"=dword:00000001
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Policies\Microsoft\Windows\CloudContent]
+"DisableWindowsConsumerFeatures"=dword:00000001
+"DisableSoftLanding"=dword:00000001
+"DisableCloudOptimizedContent"=dword:00000001
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Policies\Microsoft\Dsh]
+"AllowNewsAndInterests"=dword:00000000
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Policies\Microsoft\Edge]
+"HideFirstRunExperience"=dword:00000001
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Policies\Google\Chrome]
+"BrowserSignin"=dword:00000000
+"DefaultBrowserSettingEnabled"=dword:00000000
+"MetricsReportingEnabled"=dword:00000000
+"PromotionsEnabled"=dword:00000000
+[HKEY_LOCAL_MACHINE\tide-USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager]
+"OemPreInstalledAppsEnabled"=dword:00000000
+"PreInstalledAppsEnabled"=dword:00000000
+"SilentInstalledAppsEnabled"=dword:00000000
+"SoftLandingEnabled"=dword:00000000
+"SystemPaneSuggestionsEnabled"=dword:00000000
+[HKEY_LOCAL_MACHINE\tide-USER\Software\Microsoft\Windows\CurrentVersion\UserProfileEngagement]
+"ScoobeSystemSettingEnabled"=dword:00000000
+
+; Notifications
+[HKEY_LOCAL_MACHINE\tide-USER\Software\Policies\Microsoft\Windows\CurrentVersion\PushNotifications]
+"NoToastApplicationNotification"=dword:00000001
+[HKEY_LOCAL_MACHINE\tide-USER\Software\Microsoft\Windows\CurrentVersion\PushNotifications]
+"ToastEnabled"=dword:00000000
+
+; Never locked
+[HKEY_LOCAL_MACHINE\tide-SOFTWARE\Policies\Microsoft\Windows\Personalization]
+"NoLockScreen"=dword:00000001
+[HKEY_LOCAL_MACHINE\tide-USER\Control Panel\Desktop]
+"ScreenSaveActive"="0"

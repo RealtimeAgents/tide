@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+
+{% block announce %}
+<a href="{{ config.repo_url }}">{% if config.theme.language == "zh" %}喜欢 Tide？去 GitHub 点个 star ⭐{% else %}Like Tide? Give it a star on GitHub ⭐{% endif %}</a>
+{% endblock %}
