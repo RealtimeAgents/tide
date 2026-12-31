@@ -1,5 +1,5 @@
 name: blood-fall
-version: 0.1.0-c3fa6b0   # it has no releases; this commit is the last on its main branch to change the application
+version: 0.2.0-777aa11   # Bloodfall (v8.13, Blood 0.0.28, 0 vendored dylibs, 9.4 MB signed app)
 source: https://github.com/rchasman/blood-fall
 applications: [/Applications/BloodFall.app]
 # Automation: it runs short scripts of the model's that ask or steer other applications. No microphone:

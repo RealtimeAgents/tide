@@ -1,10 +1,10 @@
-# Builds Blood Fall from its source, as its README says to: there is nothing to download ready-made.
+# Builds Bloodfall from its source, as its README says to: there is nothing to download ready-made.
 set -eu
-commit=c3fa6b0baa24a5822c90a2172175e2711e101720
+commit=777aa112c84b62ac857527ec98ad991a6c2f5aaf
 # The compiler of Blood, the language it is written in: the version and the checksum that
 # .github/workflows/ci.yml has there.
-compiler=https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-macos-arm64.tar.gz
-sum=d480f13c805a11a829297fd5dcc9cb0cef71fbcbbacae87725dd3edaabdbe566
+compiler=https://github.com/anomalyco/blood/releases/download/v0.0.28/blood-0.0.28-macos-arm64.tar.gz
+sum=67037f4b13d6e8eacfd9f320dac2a02f9f6fe393263bed06d02ba281db2d9ee1
 tools="Command Line Tools for Xcode 26.6-26.6"    # the name softwareupdate --list gives them
 work=$(mktemp -d)
 
@@ -28,9 +28,7 @@ git checkout -q FETCH_HEAD
 # The language's own packages, pinned in package.lock. The README leaves this step out; without it the
 # build stops on a new machine.
 blood pkg fetch
-# The library its speech recogniser runs in is a part of the application. The recogniser's models, 2 GB,
-# are left out: its microphone is off here.
-scripts/fetch-local-models.sh dylib
+# Bloodfall now ships with 0 vendored dylibs (all Metal voice/HUD/capture runs in Pure Blood).
 scripts/bundle-macos.sh
 ditto dist/BloodFall.app /Applications/BloodFall.app
 codesign --verify --deep --strict /Applications/BloodFall.app
