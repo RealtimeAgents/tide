@@ -16,6 +16,7 @@
   <a href="https://realtimeagents.github.io/tide/">Documentation</a> ·
   <a href="https://github.com/RealtimeAgents/Realtime-Bench">Realtime-Bench</a> ·
   <a href="https://github.com/RealtimeAgents/lighten">Lighten, our open-source agent</a> ·
+  <a href="https://realtimeagents.org/join/?from=tide-readme">Community</a> ·
   <a href="docs/zh/README.md">简体中文</a>
 </p>
 
@@ -113,6 +114,10 @@ See [all agents](docs/direct.md) and [all benchmarks](docs/benchmarks/README.md)
 | A task or a benchmark | [Write a task](docs/write_a_task.md): it is a folder of four small files |
 
 PRs welcome 🚀
+
+## Community
+
+Connecting your own agent, or stuck on setup? [Join our community](https://realtimeagents.org/join/?from=tide-readme). You can also find us on [X](https://x.com/RealtimeAIAgent).
 
 ## Citation
 
