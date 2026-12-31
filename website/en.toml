@@ -26,7 +26,7 @@ nav = [
     { "Overview" = "benchmarks/index.md" },
     { "Real-time games" = ["benchmarks/quickgamebench.md", "benchmarks/gamedojo.md", "benchmarks/gameworld.md", "benchmarks/gym_anything_rt.md", "benchmarks/skydive_arena.md"] },
     { "Changing pages" = ["benchmarks/dynacu_bench.md", "benchmarks/webgames.md", "benchmarks/miniwob.md", "benchmarks/duplexcua_bench.md"] },
-    { "Desktop work" = ["benchmarks/osworld.md", "benchmarks/osworld2.md", "benchmarks/os_omni.md", "benchmarks/os_omni_linux.md", "benchmarks/os_omni_windows.md"] },
+    { "Desktop work" = ["benchmarks/skybench.md", "benchmarks/osworld.md", "benchmarks/osworld2.md", "benchmarks/os_omni.md", "benchmarks/os_omni_linux.md", "benchmarks/os_omni_windows.md"] },
     { "On a Mac" = ["benchmarks/macosworld.md", "benchmarks/macagentbench.md", "benchmarks/macarena.md"] },
   ] },
   { "Reference" = [
