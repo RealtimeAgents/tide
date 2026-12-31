@@ -12,7 +12,7 @@
 <p align="center"><a href="https://github.com/RealtimeAgents/tide"><img src="https://img.shields.io/github/stars/RealtimeAgents/tide?style=social" alt="Stars on GitHub"></a></p>
 
 <p align="center">
-  <a href="https://realtimeagents.org/">Website</a> ·
+  <a href="https://realtimeagents.org/tide/">Website</a> ·
   <a href="https://realtimeagents.github.io/tide/">Documentation</a> ·
   <a href="https://github.com/RealtimeAgents/Realtime-Bench">Realtime-Bench</a> ·
   <a href="https://github.com/RealtimeAgents/lighten">Lighten, our open-source agent</a> ·

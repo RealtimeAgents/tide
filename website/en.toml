@@ -1,7 +1,7 @@
 # The English site; build.py runs it. The two files have the same pages in the same order.
 [project]
 site_name = "Tide"
-site_description = "Test AI agents on tasks that do not wait"
+site_description = "Tide is the open-source framework for testing Skydive agents in real time: native macOS desktops, automated voice tests, 20+ agents and 15+ benchmarks."
 site_url = "https://realtimeagents.github.io/tide/"
 repo_url = "https://github.com/RealtimeAgents/tide"
 edit_uri = "edit/main/docs/"

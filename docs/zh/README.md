@@ -1,4 +1,4 @@
-<!-- translated from d63a85d93efe -->
+<!-- translated from 778294f6c617 -->
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../images/tide-dark.svg">
@@ -13,7 +13,7 @@
 <p align="center"><a href="https://github.com/RealtimeAgents/tide"><img src="https://img.shields.io/github/stars/RealtimeAgents/tide?style=social" alt="GitHub 上的 star 数"></a></p>
 
 <p align="center">
-  <a href="https://realtimeagents.org/">网站</a> ·
+  <a href="https://realtimeagents.org/tide/">网站</a> ·
   <a href="https://realtimeagents.github.io/tide/zh/">文档</a> ·
   <a href="https://github.com/RealtimeAgents/Realtime-Bench">Realtime-Bench</a> ·
   <a href="https://github.com/RealtimeAgents/lighten">Lighten（我们开源的 agent）</a> ·
