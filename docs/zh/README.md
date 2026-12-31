@@ -1,4 +1,4 @@
-<!-- translated from 2ec674f9b4d6 -->
+<!-- translated from d63a85d93efe -->
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="../images/tide-dark.svg">
@@ -17,6 +17,7 @@
   <a href="https://realtimeagents.github.io/tide/zh/">文档</a> ·
   <a href="https://github.com/RealtimeAgents/Realtime-Bench">Realtime-Bench</a> ·
   <a href="https://github.com/RealtimeAgents/lighten">Lighten（我们开源的 agent）</a> ·
+  <a href="https://realtimeagents.org/join/?from=tide-readme">社群</a> ·
   <a href="../../README.md">English</a>
 </p>
 
@@ -114,6 +115,10 @@ uv run tide view jobs                 # 看成绩和录像
 | 一道题或一套 benchmark | [写一道题](write_a_task.md)：就是一个文件夹，四个小文件 |
 
 欢迎提 PR 🚀
+
+## 社群
+
+想接入自己的 agent，或者安装时卡住了？[加入我们的社群](https://realtimeagents.org/join/?from=tide-readme)来问，也可以关注 [X](https://x.com/RealtimeAIAgent)。
 
 ## 引用
 
