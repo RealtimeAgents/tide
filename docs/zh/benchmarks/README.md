@@ -1,4 +1,4 @@
-<!-- translated from 6a15faed0c96 -->
+<!-- translated from b9dbcde5f3ed -->
 # 其他基准的任务
 
 适配器把一个知名基准的任务转换成 Tide 的[任务文件夹](../write_a_task.md)。转换之后，通过 MCP 或 HTTP 接入的 agent、成品应用和真人都能做这些任务：计时、录像和记录由 Tide 负责，判分用基准自己的方法。
@@ -29,6 +29,7 @@ uv run tide human --task temp/dynacu_bench/f-m4-flash-sale      # 自己试一�
 | [WebGames](webgames.md) | 24 | 要抓准时机的小挑战 | `webgames`，`patience-easy` |
 | [DuplexCUA-Bench](duplexcua_bench.md) | 367 | agent 工作时，用户会开口说话 | 见该页：需要账号和 Docker |
 | [MiniWoB++](miniwob.md) | 127 | 小表单和按钮，有倒计时 | `miniwob`，`button-delay` |
+| [SkyBench](skybench.md) | 1 | 读简历，填写求职申请并保存草稿 | `skybench`，`job-application` |
 | [OS-Omni](os_omni.md)，Web 部分 | 45 | 耗时较长的日常工作；没有东西会自己变化 | `os_omni`，见该页 |
 | [OS-Omni](os_omni_linux.md)，Linux 部分 | 45 | 同上，使用 GIMP、Blender、LibreOffice、Thunderbird 等软件 | 在虚拟机里：见该页 |
 | [OS-Omni](os_omni_windows.md)，Windows | 1 | 48 个任务中的一个：记事本里的一个文件，外加三个文件 | 在 Tide 的 Windows 上：见该页 |

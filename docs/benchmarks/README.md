@@ -36,6 +36,7 @@ brings its own eyes and hands [runs on the machine itself](../direct.md).
 | [WebGames](webgames.md) | 24 | Challenges that need the right moment | `webgames`, `patience-easy` |
 | [DuplexCUA-Bench](duplexcua_bench.md) | 367 | A user who speaks up while the agent works | See its page: it needs an account and Docker |
 | [MiniWoB++](miniwob.md) | 127 | Small forms and buttons, against a countdown | `miniwob`, `button-delay` |
+| [SkyBench](skybench.md) | 1 | Read a CV and save a job application | `skybench`, `job-application` |
 | [OS-Omni](os_omni.md), web track | 45 | Long everyday work; nothing moves by itself | `os_omni`, see its page |
 | [OS-Omni](os_omni_linux.md), Linux track | 45 | The same, in GIMP, Blender, LibreOffice, Thunderbird and others | In a virtual machine: see its page |
 | [OS-Omni](os_omni_windows.md), Windows | 1 | One of its 48: a file in Notepad and three beside it | On tide's Windows: see its page |
